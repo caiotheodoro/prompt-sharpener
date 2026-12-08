@@ -1,8 +1,29 @@
-# Prompt Sharpener
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mark-dark.svg">
+    <img src="docs/assets/mark-light.svg" alt="" width="77" height="72" align="absmiddle">
+  </picture>
+  &nbsp;Prompt Sharpener
+</h1>
 
-Prompt Sharpener is a tiny desktop overlay for turning rough AI prompts into precise instructions before you send them.
+<p align="center"><strong>A tiny desktop overlay that turns rough AI prompts into precise instructions before you send them.</strong></p>
 
-It sits in the background, waits for a global shortcut, reads the text you are already writing in Cursor, Claude Code, Codex, a terminal, or an editor, then opens a small review box with a sharpened version of the prompt. Accept it to replace the original text, or discard it and keep writing.
+<p align="center">
+  <a href="https://github.com/caiotheodoro/prompt-sharpener/releases"><img src="https://img.shields.io/github/v/release/caiotheodoro/prompt-sharpener?style=flat-square&amp;labelColor=111111&amp;color=666660" alt="latest release"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-666660?style=flat-square&amp;labelColor=111111" alt="platform: Windows, macOS, Linux"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-666660?style=flat-square&amp;labelColor=111111" alt="license: MIT"></a>
+</p>
+
+<p align="center"><a href="#installation"><strong>Install</strong></a> · <a href="#how-it-works">How it works</a> · <a href="#providers">Providers</a> · <a href="#ollama-local-mode">Local mode</a> · <a href="#development">Development</a></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <img src="docs/assets/hero-light.svg" alt="A ragged block of unaligned lines on the left, the Prompt Sharpener mark in the middle, and five aligned rows on the right." width="880">
+  </picture>
+</p>
+
+Prompt Sharpener sits in the background, waits for a global shortcut, reads the text you are already writing in Cursor, Claude Code, Codex, a terminal, or an editor, then opens a small review box with a sharpened version of the prompt. Accept it to replace the original text, or discard it and keep writing.
 
 The goal is simple: keep your flow, but make every prompt clearer before it reaches the model.
 
@@ -17,6 +38,38 @@ The goal is simple: keep your flow, but make every prompt clearer before it reac
   </tr>
 </table>
 
+## Installation
+
+Download the latest release for your platform from GitHub Releases:
+
+```text
+https://github.com/caiotheodoro/prompt-sharpener/releases
+```
+
+Release artifacts are built for:
+
+- Windows
+- macOS
+- Linux
+
+Notes:
+
+- macOS builds are unsigned unless a signed/notarized build is provided in a future release.
+- Windows builds are unsigned unless a code-signing certificate is added later.
+- Linux users may need system WebKit/AppIndicator libraries depending on their distribution.
+
+## How It Works
+
+1. Select or focus the prompt text you want to improve.
+2. Press the global shortcut.
+3. Prompt Sharpener copies the current text and sends it to your selected model provider.
+4. A compact overlay shows the improved prompt.
+5. Accept to replace the original text, or discard to leave it unchanged.
+
+Default shortcuts:
+
+- Windows and Linux: `Ctrl+Alt+P`
+- macOS: `Cmd+Alt+P`
 
 ## Why It Exists
 
@@ -44,20 +97,6 @@ usually makes the model guess. Prompt Sharpener rewrites it into something more 
   - Ollama running locally
 - Local-first option with Ollama and Qwen3 models.
 - API keys stored locally through Tauri's app store.
-
-
-## How It Works
-
-1. Select or focus the prompt text you want to improve.
-2. Press the global shortcut.
-3. Prompt Sharpener copies the current text and sends it to your selected model provider.
-4. A compact overlay shows the improved prompt.
-5. Accept to replace the original text, or discard to leave it unchanged.
-
-Default shortcuts:
-
-- Windows and Linux: `Ctrl+Alt+P`
-- macOS: `Cmd+Alt+P`
 
 ## Providers
 
@@ -105,27 +144,10 @@ Prompt Sharpener supports two replacement strategies:
 - `Terminal`: clears the current prompt input and pastes the improved prompt. Use this for Claude Code, Codex, shells, and terminal UIs.
 - `Editor`: pastes normally so the selected text is replaced by the target app. Use this for Cursor, VS Code, or regular text editors.
 
-## Installation
-
-Download the latest release for your platform from GitHub Releases:
-
-```text
-https://github.com/caiotheodoro/prompt-sharpener/releases
-```
-
-Release artifacts are built for:
-
-- Windows
-- macOS
-- Linux
-
-Notes:
-
-- macOS builds are unsigned unless a signed/notarized build is provided in a future release.
-- Windows builds are unsigned unless a code-signing certificate is added later.
-- Linux users may need system WebKit/AppIndicator libraries depending on their distribution.
-
 ## Linux Requirements
+
+<details>
+<summary>System packages for a local build, and the optional xdotool fallback</summary>
 
 For development or local builds on Ubuntu/Debian-style systems:
 
@@ -149,7 +171,12 @@ sudo apt-get install -y \
 sudo apt-get install -y xdotool
 ```
 
+</details>
+
 ## Development
+
+<details>
+<summary>Install, run and build commands</summary>
 
 Install dependencies:
 
@@ -187,6 +214,8 @@ Windows cross-build from WSL, as used during development:
 CI=false npx tauri build --target x86_64-pc-windows-gnu --no-bundle
 ```
 
+</details>
+
 ## Security
 
 - API keys are stored locally through Tauri's app store.
@@ -196,3 +225,7 @@ CI=false npx tauri build --target x86_64-pc-windows-gnu --no-bundle
 ## Status
 
 Prompt Sharpener is early, practical software. It already handles the main loop: select, sharpen, review, accept. The next step is making releases smoother and expanding platform-specific polish.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

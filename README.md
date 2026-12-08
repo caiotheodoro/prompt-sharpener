@@ -19,7 +19,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="A ragged block of unaligned lines on the left, the Prompt Sharpener mark in the middle, and five aligned rows on the right." width="880">
+    <img src="docs/assets/hero-light.svg" alt="The rough prompt &quot;fix this&quot; in a text field on the left, the Prompt Sharpener mark in the middle, and a review box on the right with rows for task, scope and constraints." width="880">
   </picture>
 </p>
 

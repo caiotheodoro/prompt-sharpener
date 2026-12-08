@@ -6,9 +6,11 @@ The mark is the app's own icon, redrawn as paths. Nothing new was designed.
 
 | Role | Light ground `#ffffff` | Dark ground `#0d1117` |
 |---|---|---|
-| Ink | `#111111` | `#fffff5` |
-| Muted | `#666660` | `#9a9a90` |
-| Violet: mark, hero squares | `#625893` (6.29:1) | `#948ac7` (6.06:1) |
+| Loud: labels | `#111111` | `#fffff5` |
+| Muted: the rough prompt | `#666660` | `#9a9a90` |
+| Mass: field, review box | `#ecebe0` | `#212830` |
+| Mid: row pills | `#b9b8ab` | `#4d5662` |
+| Violet: the mark only | `#625893` (6.29:1) | `#948ac7` (6.06:1) |
 | Eyes | `#402a31` | cut out, the ground shows through |
 
 Flat fills only. `#625893` is the colour of the pixels in `fav.svg`. The dark value keeps its hue and is lighter, because `#625893` is 3.01:1 on the dark ground.
@@ -27,13 +29,11 @@ Flat fills only. `#625893` is the colour of the pixels in `fav.svg`. The dark va
 
 ## Hero
 
-`docs/assets/hero-light.svg`, `hero-dark.svg`, canvas `0 0 1200 400`. It uses the mark's own parts: the pill of its eyes and arms, and the rounded square of its antennae.
+`docs/assets/hero-light.svg`, `hero-dark.svg`, canvas `0 0 880 280`, three columns on one centre line. The shapes are the mark's own: the pill of its eyes and arms, the rounded square of its antennae. Words are Satoshi Medium at 28, outlined to paths. Both files share every shape; only the tones differ, and the dark caret is a little thinner. It is an illustration, not a measurement.
 
-- Left: fifteen muted pills, 16 high, with no shared edge or baseline. The rough prompt.
-- Middle: the mark at 8 px per grid unit.
-- Right: five rows on one left edge, each a violet square and an ink pill. Five, because the README lists five things a sharpened prompt states: task, scope, constraints, output format, success criteria.
-
-It is an illustration, not a measurement.
+- Left: a pill-shaped text field holding `fix this` and a caret, in the muted tone. It is the rough prompt the README quotes.
+- Middle: the mark at 5.5 px per grid unit. It is the only violet in the picture.
+- Right: the review box with three rows on one left edge, `task`, `scope`, `constraints`, each followed by a pill. They are the first three of the five things the README says a sharpened prompt states. `scope` shares its baseline with `fix this`.
 
 ## Regenerate
 
